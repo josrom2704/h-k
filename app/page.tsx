@@ -64,11 +64,12 @@ export default function Home() {
             <h2 id="servicios-title" className="section-title">Lo que hacemos <em>por ti</em></h2>
             <p className="section-sub">Cinco servicios, un mismo equipo y el mismo cuidado en cada rincón de tu casa.</p>
           </div>
-          <div className="services-grid">
+          <div className="services-grid m-scroll">
             {services.map((s, i) => (
               <ServiceCard key={s.slug} service={s} index={i} />
             ))}
           </div>
+          <p className="m-scroll-hint" aria-hidden="true">Desliza para ver más →</p>
         </div>
       </section>
 
@@ -104,7 +105,7 @@ export default function Home() {
             <h2 id="compromiso-title" className="section-title">Nuestro compromiso <em>contigo</em></h2>
             <p className="section-sub">Entramos en tu casa, y eso lo tratamos con el respeto que merece.</p>
           </div>
-          <div className="commit-grid">
+          <div className="commit-grid m-scroll">
             <article className="commit-card reveal">
               <div className="icon-ring"><ShieldIcon /></div>
               <h3>Garantía total</h3>
@@ -126,6 +127,7 @@ export default function Home() {
               </ul>
             </article>
           </div>
+          <p className="m-scroll-hint" aria-hidden="true">Desliza para ver más →</p>
         </div>
       </section>
 
@@ -136,7 +138,7 @@ export default function Home() {
             <span className="pill pill--outline">Opiniones</span>
             <h2 id="opiniones-title" className="section-title">Lo que dicen <em>nuestros clientes</em></h2>
           </div>
-          <div className="quotes">
+          <div className="quotes m-scroll">
             {testimonials.map((t, i) => (
               <figure key={t.author} className="quote reveal" data-delay={String(i)}>
                 <div className="quote-stars" aria-label="5 de 5 estrellas">★★★★★</div>
@@ -145,6 +147,7 @@ export default function Home() {
               </figure>
             ))}
           </div>
+          <p className="m-scroll-hint" aria-hidden="true">Desliza para ver más →</p>
         </div>
       </section>
 

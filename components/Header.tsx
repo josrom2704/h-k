@@ -46,11 +46,39 @@ export default function Header() {
     };
   }, []);
 
+  // Móvil: ocultar la barra al bajar y mostrarla al subir (más pantalla para el contenido)
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const delta = y - lastY;
+        if (Math.abs(delta) > 6) {
+          setHidden(delta > 0 && y > 140);
+          lastY = y;
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Bloquear el scroll del fondo mientras el menú móvil está abierto
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", mobileOpen);
+  }, [mobileOpen]);
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const svcActive = pathname.startsWith("/servicios");
+  const isHidden = hidden && !mobileOpen && !dropOpen;
 
   return (
-    <header className="header">
+    <header className={`header ${isHidden ? "is-hidden" : ""}`}>
       <div className="header-bar">
         <Brand />
 

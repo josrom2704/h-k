@@ -59,3 +59,22 @@ export function PhoneStrip() {
     </div>
   );
 }
+
+/** Barra fija inferior solo en móvil: Llamar + WhatsApp siempre a un toque. */
+export function MobileActionBar() {
+  return (
+    <nav className="m-bar" aria-label="Contacto rápido">
+      <a className="m-bar-btn m-bar-btn--call" href={telLink}>
+        <PhoneIcon /> Llamar
+      </a>
+      <a
+        className="m-bar-btn m-bar-btn--wa"
+        href={waLink("Hola House & Keeping, quiero pedir un presupuesto.")}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <WhatsAppIcon /> WhatsApp
+      </a>
+    </nav>
+  );
+}

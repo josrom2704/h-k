@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/Reveal";
-import { WhatsAppFloat } from "@/components/CtaBlocks";
+import { MobileActionBar, WhatsAppFloat } from "@/components/CtaBlocks";
 import { site } from "@/lib/site";
 
 // next/font descarga las fuentes de Google en el build y las sirve desde tu propio dominio
@@ -30,7 +30,12 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico" },
 };
 
-export const viewport: Viewport = { themeColor: "#0d47a1" };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover", // respeta el notch / barra inferior del iPhone
+  themeColor: "#0d47a1",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -45,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <MobileActionBar />
         <RevealObserver />
       </body>
     </html>
