@@ -57,7 +57,7 @@ export default function Home() {
       </section>
 
       {/* ===== 3. SERVICIOS ===== */}
-      <section id="servicios" className="section section--surface notch" style={{ ["--notch-color" as string]: "var(--navy)" }} aria-labelledby="servicios-title">
+      <section id="servicios" className="section section--surface notch" style={{ ["--notch-color" as string]: "var(--ink)" }} aria-labelledby="servicios-title">
         <div className="container">
           <div className="section-head reveal">
             <span className="pill pill--outline">Nuestros servicios</span>

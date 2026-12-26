@@ -34,7 +34,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover", // respeta el notch / barra inferior del iPhone
-  themeColor: "#0d47a1",
+  themeColor: "#36cec1",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
